@@ -1,0 +1,72 @@
+# The PyPI package: the same file as in this folder, with a command of its own.
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hot-search-archive"
+version = "0.1.0"
+description = "微博热搜历史数据：查某一天的微博、抖音、知乎、B站、快手热搜榜，某个话题哪天上过榜、最高第几，免费，不用 Key，可导出 CSV。Historical hot search lists of Weibo, Douyin, Zhihu, Bilibili and Kuaishou, free, by date or keyword."
+dynamic = ["readme"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "DataXAPI (Aurevant LLC)", email = "support@dataxapi.com" }]
+keywords = ["微博热搜", "微博热搜历史", "热搜历史", "抖音热搜", "知乎热榜", "B站热搜", "快手热榜", "热榜", "weibo", "weibo hot search", "trending", "dataset", "douyin", "zhihu", "bilibili", "dataxapi"]
+requires-python = ">=3.9"
+# Standard library only.
+dependencies = []
+classifiers = [
+  "Environment :: Console",
+  "Natural Language :: Chinese (Simplified)",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+hot-search-archive = "hot_search_archive:main"
+
+[project.urls]
+Homepage = "https://dataxapi.com/zh/?ref=pypi-hot-search-archive"
+Documentation = "https://dataxapi.com/zh/apis/weibo/trends/list/?ref=pypi-hot-search-archive"
+Source = "https://github.com/data-x-api/hot-search-archive"
+Issues = "https://github.com/data-x-api/hot-search-archive/issues"
+Pricing = "https://dataxapi.com/zh/pricing/?ref=pypi-hot-search-archive"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["LICENSE", "README.md", "hot_search.py"]
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"hot_search.py" = "hot_search_archive/__init__.py"
+
+# The page on PyPI is the README, with links that work from there. Prices outside code go into code: PyPI sets what
+# stands between two dollar signs as a formula.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+# The tables a task fills in every day would stand still, or empty, on PyPI: there the page links to them.
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?s)## 昨天的榜\n.*?(?=\n## (?!最近 7 天))'
+replacement = "## 昨天的榜\\n\\n每个榜昨天的前 5 条、最近 7 天在榜最久的话题，每天更新在[仓库首页](https://github.com/data-x-api/hot-search-archive#readme)。\\n"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\(#([^)\s]+)\)'
+replacement = '](https://github.com/data-x-api/hot-search-archive#\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|mailto:)([^)\s]+)\)'
+replacement = '](https://github.com/data-x-api/hot-search-archive/blob/main/\1)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\b(ref|button)=gh-hot-search-archive'
+replacement = '\1=pypi-hot-search-archive'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?ms)(\$\d(?:[\d.,]*\d)?)(?=[^`\n]*(?:`[^`\n]*`[^`\n]*)*$)(?=(?:(?!```).)*(?:```(?:(?!```).)*```(?:(?!```).)*)*\Z)'
+replacement = '`\1`'
