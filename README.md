@@ -21,10 +21,10 @@
 **一条命令**，装了 [uv](https://docs.astral.sh/uv/) 就能跑，不用下载代码，不用 Key：
 
 ```bash
-uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 微博 2026-12-24                          # 那天的整张榜
-uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 微博 --search 考研                       # 哪几天上过榜，最高第几，几点在榜
-uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 全部 --search AI --from 2026-12-18       # 五个榜一起查
-uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 全部 --from 2026-12-18 --csv 一周.csv    # 存成表格，Excel 直接打开
+uvx hot-search-archive 微博 2026-12-24                          # 那天的整张榜
+uvx hot-search-archive 微博 --search 考研                       # 哪几天上过榜，最高第几，几点在榜
+uvx hot-search-archive 全部 --search AI --from 2026-12-18       # 五个榜一起查
+uvx hot-search-archive 全部 --from 2026-12-18 --csv 一周.csv    # 存成表格，Excel 直接打开
 ```
 
 `--search 考研` 跑出来是这样：
@@ -39,7 +39,7 @@ uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/m
 ……
 ```
 
-也可以 `pipx install https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz`，或者克隆仓库后 `python3 hot_search.py 微博 2026-12-24`。
+也可以 `pipx install hot-search-archive`，或者克隆仓库后 `python3 hot_search.py 微博 2026-12-24`。
 
 **用 pandas**：
 
@@ -176,7 +176,7 @@ print(weibo[weibo.topic.str.contains("考研")].sort_values("best_rank"))    # �
 
 ```bash
 export DATAXAPI_API_KEY=dx_...            # 免费拿：https://dataxapi.com/zh/signin/?button=gh-hot-search-archive
-uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 微博 now           # $0.002 一次
+uvx hot-search-archive 微博 now           # $0.002 一次
 
 curl "https://api.dataxapi.com/v1/weibo/trends/list" -H "Authorization: Bearer $DATAXAPI_API_KEY"
 ```
@@ -200,7 +200,7 @@ curl "https://api.dataxapi.com/v1/weibo/trends/list" -H "Authorization: Bearer $
 
 ### 一个话题上过几次热搜、最高第几，怎么查？
 
-`uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive 微博 --search 关键词`，会列出每一天的最高名次、最高热度和在榜的时段。把“微博”换成“全部”，五个榜一起查。
+`uvx hot-search-archive 微博 --search 关键词`，会列出每一天的最高名次、最高热度和在榜的时段。把“微博”换成“全部”，五个榜一起查。
 
 ### 数据准吗，和微博上看到的为什么不一样？
 
@@ -225,8 +225,8 @@ curl "https://api.dataxapi.com/v1/weibo/trends/list" -H "Authorization: Bearer $
 The hot search lists of Weibo (微博热搜), Douyin (Chinese TikTok), Zhihu, Bilibili and Kuaishou, archived every day since 2026-10-17 as plain CSV: `data/<platform>/<month>.csv`. One row per topic per day, with its best rank, its peak heat, when it was first and last seen (Beijing time) and how often. The lists are read every four hours (once a day up to 2026-12-02), and the day before is added every night.
 
 ```bash
-uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive weibo 2026-12-24                # the whole list of a day, no key needed
-uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive all --search AI --csv ai.csv    # every day a word was on any of the five lists
+uvx hot-search-archive weibo 2026-12-24                # the whole list of a day, no key needed
+uvx hot-search-archive all --search AI --csv ai.csv    # every day a word was on any of the five lists
 ```
 
-For the list as it is now, `uvx --from https://github.com/data-x-api/hot-search-archive/archive/refs/heads/main.tar.gz hot-search-archive weibo now` or `GET https://api.dataxapi.com/v1/weibo/trends/list`, $0.002 a call with a [DataXAPI key](https://dataxapi.com/signin/?button=gh-hot-search-archive) ($0.10 of free trial credit, 50 calls here, no card). Cite as: DataXAPI hot search archive, https://github.com/data-x-api/hot-search-archive. Code under MIT; the topics come from the platforms' public lists.
+For the list as it is now, `uvx hot-search-archive weibo now` or `GET https://api.dataxapi.com/v1/weibo/trends/list`, $0.002 a call with a [DataXAPI key](https://dataxapi.com/signin/?button=gh-hot-search-archive) ($0.10 of free trial credit, 50 calls here, no card). Cite as: DataXAPI hot search archive, https://github.com/data-x-api/hot-search-archive. Code under MIT; the topics come from the platforms' public lists.
